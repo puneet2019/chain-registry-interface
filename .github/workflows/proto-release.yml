@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   publish-ts:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     environment: release
     steps:
       - name: Checkout
@@ -28,9 +28,9 @@ jobs:
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: "24"
+          node-version: "26.15.1"
           registry-url: "https://registry.npmjs.org"
 
       - name: Publish to npm
@@ -40,7 +40,7 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
   publish-rust:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     environment: release
     steps:
       - name: Checkout
@@ -57,7 +57,7 @@ jobs:
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
       - name: Install Rust
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@1.100.1
 
       - name: Publish to crates.io
         working-directory: proto/${{ steps.tag.outputs.chain }}/rust/${{ steps.tag.outputs.version }}
